@@ -1,0 +1,427 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1792 886" width="1792" height="886" role="img" aria-labelledby="title desc">
+  <title id="title">Petromin Dashboard Interactive Animated SVG</title>
+  <desc id="desc">Animated interactive SVG recreation of the uploaded Petromin dashboard mockup.</desc>
+
+  <defs>
+    <!-- Saudi Riyal official symbol: two horizontal strokes + Arabic Ra arc -->
+    <symbol id="sarSym" viewBox="0 0 52 42" overflow="visible">
+      <line x1="3" y1="12" x2="35" y2="12" stroke="#7d8aa7" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="3" y1="22" x2="35" y2="22" stroke="#7d8aa7" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M35 12 C46 10 48 16 48 22 C48 30 40 36 22 38"
+            stroke="#7d8aa7" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbfbfd"/>
+      <stop offset="1" stop-color="#f4f5f8"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#15233b" flood-opacity="0.07"/>
+    </filter>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#15233b" flood-opacity="0.08"/>
+    </filter>
+    <style>
+      :root{
+        --red:#ea3a2d;
+        --deep:#1f2d4b;
+        --muted:#7d8aa7;
+        --light:#ffffff;
+        --stroke:#edf0f5;
+      }
+      svg{
+        font-family: Inter, Segoe UI, Arial, sans-serif;
+        background: url(#bg);
+      }
+      .label{ fill: var(--muted); font-size: 15px; }
+      .section{ fill: #5f6d89; font-size: 15px; font-weight: 700; letter-spacing: 2px; }
+      .heading{ fill: #17284a; font-size: 26px; font-weight: 800; }
+      .navtext{ fill: #445370; font-size: 17px; font-weight: 600; }
+      .cardtitle{ fill: #16284a; font-size: 17px; font-weight: 800; }
+      .bignum{ fill: #ee5738; font-size: 20px; font-weight: 800; }
+      .blue{ fill:#4b84ff; }
+      .green{ fill:#07c69f; }
+      .orange{ fill:#f4aa1a; }
+      .salmon{ fill:#ff8b6d; }
+      .small{ fill: #7d8aa7; font-size: 14px; }
+      .side-line{ stroke:#f0c968; stroke-width:2; }
+      .mutedline{ stroke:#e9edf5; stroke-width:1; }
+      .card{
+        cursor:pointer;
+        transition: transform .25s ease, filter .25s ease;
+      }
+      .card:hover{
+        transform: translateY(-4px);
+      }
+      .nav-item{
+        cursor:pointer;
+        transition: opacity .25s ease;
+      }
+      .nav-item:hover{
+        opacity:.82;
+      }
+      .pill{
+        fill:#fff;
+        stroke:#dfe6f1;
+        stroke-width:1.2;
+      }
+      .bar{
+        transform-box: fill-box;
+        transform-origin: center bottom;
+        animation: grow .95s cubic-bezier(.22,1,.36,1) both;
+      }
+      .bar.mar{ animation-delay:.18s; }
+      .bar.apr{ animation-delay:.32s; }
+      .cardPulse{
+        animation: pulse 3.2s ease-in-out infinite;
+      }
+      .counter{
+        font-variant-numeric: tabular-nums;
+      }
+      .spark{
+        stroke-linecap:round;
+        stroke-linejoin:round;
+      }
+      .tooltip{ opacity:0; pointer-events:none; transition:opacity .2s ease; }
+      .showTip .tooltip{ opacity:1; }
+      @keyframes grow {
+        from { transform: scaleY(0.02); opacity:.35; }
+        to   { transform: scaleY(1); opacity:1; }
+      }
+      @keyframes pulse {
+        0%,100% { filter:url(#cardShadow); }
+        50% { filter:url(#softShadow); }
+      }
+    </style>
+    <script><![CDATA[
+      function setup(){
+        const tips = document.querySelectorAll('[data-tip]');
+        tips.forEach(el=>{
+          el.addEventListener('mouseenter', ()=>el.classList.add('showTip'));
+          el.addEventListener('mouseleave', ()=>el.classList.remove('showTip'));
+          el.addEventListener('click', ()=>{
+            const active = document.querySelectorAll('.selected');
+            active.forEach(a=>a.classList.remove('selected'));
+            el.classList.add('selected');
+            const value = el.getAttribute('data-value') || '';
+            const month = el.getAttribute('data-month') || '';
+            const target = document.getElementById('liveReadout');
+            if(target){ target.textContent = month ? (month + ': ' + value + 'k') : value; }
+          });
+        });
+      }
+      document.addEventListener('DOMContentLoaded', setup);
+    ]]></script>
+  </defs>
+
+  <rect width="1792" height="886" fill="url(#bg)"/>
+
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="252" height="886" fill="#ffffff" stroke="#eef1f6"/>
+  <text x="22" y="50" fill="#ea3a2d" font-size="40" font-weight="900" transform="skewX(-15)">PETROMIN</text>
+
+  <text class="section" x="26" y="108">MAIN</text>
+  <line class="side-line" x1="78" y1="106" x2="220" y2="106"/>
+
+  <g class="nav-item">
+    <rect x="8" y="140" rx="8" ry="8" width="235" height="43" fill="#e43b32"/>
+    <rect x="8" y="140" width="5" height="43" fill="#f3c145"/>
+    <text x="28" y="167" fill="#ffffff" font-size="18">⌂</text>
+    <text x="52" y="165" fill="#ffffff" font-size="18" font-weight="700">Home</text>
+  </g>
+
+  <g class="nav-item">
+    <text x="25" y="213" fill="#63718d" font-size="18">▣</text>
+    <text class="navtext" x="51" y="211">Accounting</text>
+    <text x="222" y="211" fill="#63718d" font-size="18">›</text>
+  </g>
+
+  <text class="section" x="26" y="272">MANAGEMENT</text>
+  <line class="side-line" x1="132" y1="270" x2="220" y2="270"/>
+
+  <g class="nav-item">
+    <text x="24" y="329" fill="#63718d" font-size="18">⌘</text>
+    <text class="navtext" x="52" y="327">Companies</text>
+    <text x="222" y="327" fill="#63718d" font-size="18">›</text>
+  </g>
+  <g class="nav-item">
+    <text x="24" y="372" fill="#63718d" font-size="18">☖</text>
+    <text class="navtext" x="52" y="370">Service Provider</text>
+    <text x="222" y="370" fill="#63718d" font-size="18">›</text>
+  </g>
+
+  <text class="section" x="26" y="437">REQUESTS</text>
+  <line class="side-line" x1="96" y1="435" x2="220" y2="435"/>
+  <g class="nav-item">
+    <text x="24" y="495" fill="#63718d" font-size="18">⎘</text>
+    <text class="navtext" x="52" y="493">fuel orders</text>
+  </g>
+
+  <text class="section" x="26" y="554">PACKAGES &amp;</text>
+  <text class="section" x="26" y="580">SUBSCRIPTIONS</text>
+  <line class="side-line" x1="149" y1="568" x2="220" y2="568"/>
+  <g class="nav-item">
+    <text x="24" y="634" fill="#63718d" font-size="18">⌬</text>
+    <text class="navtext" x="52" y="632">Packages &amp;Subscriptions</text>
+    <text x="222" y="632" fill="#63718d" font-size="18">›</text>
+  </g>
+
+  <text class="section" x="26" y="696">BASIC SETTINGS</text>
+  <line class="side-line" x1="131" y1="694" x2="220" y2="694"/>
+  <g class="nav-item">
+    <text x="24" y="752" fill="#63718d" font-size="18">⚙</text>
+    <text class="navtext" x="52" y="750">Basic Settings</text>
+    <text x="222" y="750" fill="#63718d" font-size="18">›</text>
+  </g>
+
+  <text class="section" x="26" y="814">PERMISSIONS &amp; EMPLOYEES</text>
+  <line class="side-line" x1="214" y1="812" x2="220" y2="812"/>
+
+  <!-- Header -->
+  <text class="heading" x="329" y="98">Dashboard</text>
+  <g transform="translate(297,80)">
+    <circle cx="8" cy="8" r="12" fill="#fff" stroke="#ea3a2d" stroke-width="3"/>
+    <circle cx="9.5" cy="7.5" r="3" fill="#f6c52d"/>
+    <path d="M9.5 3.3 L10.5 6.1" stroke="#ea3a2d" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Header right icons -->
+  <text x="1592" y="30" font-size="20" fill="#17284a">☾</text>
+  <text x="1636" y="31" font-size="23">🇬🇧</text>
+  <text x="1691" y="31" font-size="19" fill="#17284a">🔔</text>
+  <circle cx="1761" cy="25" r="17" fill="#e8eef9" stroke="#d9e3f3"/>
+  <text x="1752" y="31" font-size="18">👤</text>
+  <circle cx="1704" cy="18" r="4" fill="#ea3a2d"/>
+
+  <!-- Top cards -->
+  <g class="card cardPulse" data-tip="1">
+    <rect x="288" y="133" rx="16" ry="16" width="236" height="136" fill="#fff" stroke="#eef1f5" filter="url(#cardShadow)"/>
+    <rect x="288" y="133" rx="16" ry="16" width="10" height="136" fill="#d8352c"/>
+    <rect x="307" y="148" rx="14" ry="14" width="66" height="66" fill="#fdeceb"/>
+    <text x="321" y="191" font-size="33">🚚</text>
+    <text class="cardtitle" x="388" y="165">ORDERS TODAY</text>
+    <text x="474" y="165" fill="#ea3a2d" font-size="24">→</text>
+    <text id="ordersCounter" class="bignum counter" x="388" y="198">0</text>
+    <text class="small" x="388" y="220">Orders</text>
+  </g>
+
+  <g class="card cardPulse" data-tip="1">
+    <rect x="542" y="133" rx="16" ry="16" width="229" height="136" fill="#fff" stroke="#eef1f5" filter="url(#cardShadow)"/>
+    <rect x="542" y="133" rx="16" ry="16" width="10" height="136" fill="#19d7b9"/>
+    <rect x="560" y="148" rx="14" ry="14" width="66" height="66" fill="#e7f9f3"/>
+    <text x="574" y="191" font-size="33">💵</text>
+    <text class="cardtitle" x="640" y="165">AMOUNT TODAY</text>
+    <text class="bignum green counter" x="640" y="198">0.00</text>
+    <use href="#sarSym" x="634" y="208" width="20" height="16" aria-label="Saudi Riyal"/>
+  </g>
+
+  <g class="card cardPulse" data-tip="1">
+    <rect x="791" y="133" rx="16" ry="16" width="231" height="136" fill="#fff" stroke="#eef1f5" filter="url(#cardShadow)"/>
+    <rect x="791" y="133" rx="16" ry="16" width="10" height="136" fill="#1ad6b8"/>
+    <rect x="809" y="148" rx="14" ry="14" width="66" height="66" fill="#e8f7ef"/>
+    <text x="825" y="191" font-size="31">💰</text>
+    <text class="cardtitle" x="890" y="159">REVENUE</text>
+    <text class="cardtitle" x="890" y="181">STREAMS</text>
+    <text class="small" x="890" y="203">Stickers</text>
+    <text class="bignum green counter" x="890" y="227">0.00</text>
+    <use href="#sarSym" x="884" y="238" width="20" height="16" aria-label="Saudi Riyal"/>
+  </g>
+
+  <g class="card cardPulse" data-tip="1">
+    <rect x="1047" y="133" rx="16" ry="16" width="231" height="136" fill="#fff" stroke="#eef1f5" filter="url(#cardShadow)"/>
+    <rect x="1047" y="133" rx="16" ry="16" width="10" height="136" fill="#f3b327"/>
+    <rect x="1065" y="148" rx="14" ry="14" width="66" height="66" fill="#fff6e6"/>
+    <text x="1081" y="191" font-size="31">⛽</text>
+    <text class="cardtitle" x="1143" y="159">REVENUE</text>
+    <text class="cardtitle" x="1143" y="181">STREAMS</text>
+    <text class="small" x="1143" y="203">Fuel</text>
+    <text class="bignum orange counter" x="1143" y="227">388.10</text>
+    <use href="#sarSym" x="1137" y="238" width="20" height="16" aria-label="Saudi Riyal"/>
+  </g>
+
+  <g class="card cardPulse" data-tip="1">
+    <rect x="1300" y="133" rx="16" ry="16" width="232" height="136" fill="#fff" stroke="#eef1f5" filter="url(#cardShadow)"/>
+    <rect x="1300" y="133" rx="16" ry="16" width="10" height="136" fill="#4b8eff"/>
+    <rect x="1318" y="148" rx="14" ry="14" width="66" height="66" fill="#edf4ff"/>
+    <text x="1333" y="191" font-size="31">🧾</text>
+    <text class="cardtitle" x="1397" y="159">REVENUE</text>
+    <text class="cardtitle" x="1397" y="181">STREAMS</text>
+    <text class="small" x="1397" y="203">Subscription</text>
+    <text class="bignum blue counter" x="1397" y="227">0.00</text>
+    <use href="#sarSym" x="1391" y="238" width="20" height="16" aria-label="Saudi Riyal"/>
+  </g>
+
+  <g class="card cardPulse" data-tip="1">
+    <rect x="1552" y="133" rx="16" ry="16" width="230" height="136" fill="#fff" stroke="#eef1f5" filter="url(#cardShadow)"/>
+    <rect x="1552" y="133" rx="16" ry="16" width="10" height="136" fill="#ff9a7f"/>
+    <rect x="1570" y="148" rx="14" ry="14" width="66" height="66" fill="#fff0eb"/>
+    <text x="1585" y="191" font-size="30">🏍️</text>
+    <text class="cardtitle" x="1648" y="159">TOTAL VEHICLES</text>
+    <text class="cardtitle" x="1648" y="181">TODAY</text>
+    <text class="bignum salmon counter" x="1648" y="212">0</text>
+    <text class="small" x="1648" y="232">Vehicles</text>
+  </g>
+
+  <g class="card" data-tip="1">
+    <rect x="288" y="293" rx="16" ry="16" width="236" height="117" fill="#fff" stroke="#eef1f5" filter="url(#cardShadow)"/>
+    <rect x="288" y="293" rx="16" ry="16" width="10" height="117" fill="#d8352c"/>
+    <rect x="307" y="309" rx="14" ry="14" width="66" height="66" fill="#fdeceb"/>
+    <text x="322" y="352" font-size="31">⛽</text>
+    <text class="cardtitle" x="388" y="334">TOTAL STATIONS</text>
+    <text class="cardtitle" x="388" y="356">TODAY</text>
+    <text class="bignum counter" x="388" y="384">0</text>
+    <text class="small" x="388" y="394">Stations</text>
+  </g>
+
+  <!-- Chart panel -->
+  <rect x="287" y="434" rx="16" ry="16" width="1492" height="428" fill="#fff" stroke="#eef1f5" filter="url(#softShadow)"/>
+  <text x="338" y="471" fill="#17284a" font-size="17" font-weight="800">Monthly Spending Overview</text>
+  <text x="316" y="472" fill="#17284a" font-size="18">◫</text>
+
+  <!-- Dropdown pills -->
+  <g>
+    <rect class="pill" x="315" y="503" rx="9" ry="9" width="160" height="30"/>
+    <text x="326" y="523" class="label" fill="#52617f">Region-wise</text>
+    <text x="448" y="523" class="label">⌄</text>
+
+    <rect class="pill" x="486" y="503" rx="9" ry="9" width="160" height="30"/>
+    <text x="500" y="523" class="label" fill="#52617f">Product-wise</text>
+    <text x="617" y="523" class="label">⌄</text>
+
+    <rect class="pill" x="655" y="503" rx="9" ry="9" width="160" height="30"/>
+    <text x="666" y="523" class="label" fill="#52617f">Vehicles-wise</text>
+    <text x="787" y="523" class="label">⌄</text>
+
+    <rect class="pill" x="824" y="503" rx="9" ry="9" width="160" height="30"/>
+    <text x="838" y="523" class="label" fill="#52617f">2026</text>
+    <text x="955" y="523" class="label">⌄</text>
+  </g>
+
+  <!-- Live readout -->
+  <text x="1510" y="523" class="small">Selected:</text>
+  <use href="#sarSym" x="1574" y="511" width="20" height="16" aria-label="Saudi Riyal"/>
+  <text id="liveReadout" x="1596" y="523" fill="#17284a" font-size="14" font-weight="700">March: 355k</text>
+
+  <!-- Grid -->
+  <g>
+    <line class="mutedline" x1="367" y1="571" x2="1750" y2="571"/>
+    <line class="mutedline" x1="367" y1="615" x2="1750" y2="615"/>
+    <line class="mutedline" x1="367" y1="659" x2="1750" y2="659"/>
+    <line class="mutedline" x1="367" y1="703" x2="1750" y2="703"/>
+    <line class="mutedline" x1="367" y1="747" x2="1750" y2="747"/>
+    <line class="mutedline" x1="367" y1="791" x2="1750" y2="791"/>
+    <line class="mutedline" x1="367" y1="807" x2="1750" y2="807"/>
+    <line x1="367" y1="571" x2="367" y2="807" stroke="#d7deeb" stroke-width="1.2"/>
+  </g>
+
+  <!-- Y labels -->
+  <g class="label">
+    <text x="340" y="809">0</text>
+    <text x="338" y="749">50</text>
+    <text x="334" y="705">100</text>
+    <text x="334" y="661">150</text>
+    <text x="334" y="617">200</text>
+    <text x="334" y="573">250</text>
+    <text x="334" y="529">300</text>
+    <text x="334" y="485">350</text>
+    <text x="334" y="441">400</text>
+    <text transform="translate(326,720) rotate(-90)" fill="#74829f" font-size="14">Thousands</text>
+  </g>
+
+  <!-- Months and bars -->
+  <g>
+    <!-- Jan -->
+    <g data-tip="1" data-month="January" data-value="0">
+      <rect x="415" y="801" width="26" height="6" rx="6" fill="#f4aa1a" opacity=".35"/>
+      <text x="422" y="793" class="small" font-size="12">0</text>
+      <text x="416" y="826" fill="#7181a1" font-size="15" font-weight="700">Jan</text>
+      <g class="tooltip">
+        <rect x="392" y="746" width="90" height="34" rx="8" fill="#17284a"/>
+        <text x="406" y="768" fill="#fff" font-size="13">January: 0</text>
+      </g>
+    </g>
+
+    <!-- Feb -->
+    <g data-tip="1" data-month="February" data-value="0">
+      <rect x="535" y="801" width="26" height="6" rx="6" fill="#f4aa1a" opacity=".35"/>
+      <text x="542" y="793" class="small" font-size="12">0</text>
+      <text x="535" y="826" fill="#7181a1" font-size="15" font-weight="700">Feb</text>
+      <g class="tooltip">
+        <rect x="510" y="746" width="93" height="34" rx="8" fill="#17284a"/>
+        <text x="523" y="768" fill="#fff" font-size="13">February: 0</text>
+      </g>
+    </g>
+
+    <!-- Mar -->
+    <g data-tip="1" data-month="March" data-value="355">
+      <rect class="bar mar" x="648" y="577" width="27" height="230" rx="7" fill="#f2ad09"/>
+      <text x="652" y="568" fill="#6b6b5f" font-size="13" font-weight="800">355</text>
+      <text x="651" y="826" fill="#7181a1" font-size="15" font-weight="700">Mar</text>
+      <g class="tooltip">
+        <rect x="618" y="533" width="102" height="34" rx="8" fill="#17284a"/>
+        <text x="631" y="555" fill="#fff" font-size="13">March: 355k</text>
+      </g>
+    </g>
+
+    <!-- Apr -->
+    <g data-tip="1" data-month="April" data-value="33">
+      <rect class="bar apr" x="764" y="786" width="27" height="21" rx="7" fill="#f2ad09"/>
+      <text x="770" y="778" fill="#6b6b5f" font-size="13" font-weight="800">33</text>
+      <text x="767" y="826" fill="#7181a1" font-size="15" font-weight="700">Apr</text>
+      <g class="tooltip">
+        <rect x="736" y="741" width="92" height="34" rx="8" fill="#17284a"/>
+        <text x="748" y="763" fill="#fff" font-size="13">April: 33k</text>
+      </g>
+    </g>
+
+    <!-- Remaining months -->
+    <g data-tip="1" data-month="May" data-value="0">
+      <rect x="883" y="801" width="26" height="6" rx="6" fill="#f4aa1a" opacity=".35"/>
+      <text x="891" y="793" class="small" font-size="12">0</text>
+      <text x="884" y="826" fill="#7181a1" font-size="15" font-weight="700">May</text>
+    </g>
+    <g data-tip="1" data-month="June" data-value="0">
+      <rect x="1000" y="801" width="26" height="6" rx="6" fill="#f4aa1a" opacity=".35"/>
+      <text x="1008" y="793" class="small" font-size="12">0</text>
+      <text x="998" y="826" fill="#7181a1" font-size="15" font-weight="700">Jun</text>
+    </g>
+    <g data-tip="1" data-month="July" data-value="0">
+      <rect x="1116" y="801" width="26" height="6" rx="6" fill="#f4aa1a" opacity=".35"/>
+      <text x="1124" y="793" class="small" font-size="12">0</text>
+      <text x="1114" y="826" fill="#7181a1" font-size="15" font-weight="700">Jul</text>
+    </g>
+    <g data-tip="1" data-month="August" data-value="0">
+      <rect x="1232" y="801" width="26" height="6" rx="6" fill="#f4aa1a" opacity=".35"/>
+      <text x="1240" y="793" class="small" font-size="12">0</text>
+      <text x="1227" y="826" fill="#7181a1" font-size="15" font-weight="700">Aug</text>
+    </g>
+    <g data-tip="1" data-month="September" data-value="0">
+      <rect x="1348" y="801" width="26" height="6" rx="6" fill="#f4aa1a" opacity=".35"/>
+      <text x="1356" y="793" class="small" font-size="12">0</text>
+      <text x="1342" y="826" fill="#7181a1" font-size="15" font-weight="700">Sep</text>
+    </g>
+    <g data-tip="1" data-month="October" data-value="0">
+      <rect x="1464" y="801" width="26" height="6" rx="6" fill="#f4aa1a" opacity=".35"/>
+      <text x="1472" y="793" class="small" font-size="12">0</text>
+      <text x="1457" y="826" fill="#7181a1" font-size="15" font-weight="700">Oct</text>
+    </g>
+    <g data-tip="1" data-month="November" data-value="0">
+      <rect x="1580" y="801" width="26" height="6" rx="6" fill="#f4aa1a" opacity=".35"/>
+      <text x="1588" y="793" class="small" font-size="12">0</text>
+      <text x="1570" y="826" fill="#7181a1" font-size="15" font-weight="700">Nov</text>
+    </g>
+    <g data-tip="1" data-month="December" data-value="0">
+      <rect x="1696" y="801" width="26" height="6" rx="6" fill="#f4aa1a" opacity=".35"/>
+      <text x="1704" y="793" class="small" font-size="12">0</text>
+      <text x="1686" y="826" fill="#7181a1" font-size="15" font-weight="700">Dec</text>
+    </g>
+  </g>
+
+  <!-- tiny animated highlights -->
+  <path class="spark" d="M1180 218 C1190 200,1206 197,1217 205 C1230 216,1242 214,1251 200" fill="none" stroke="#f4aa1a" stroke-width="2.5" opacity=".5">
+    <animate attributeName="opacity" values="0.2;0.65;0.2" dur="2.8s" repeatCount="indefinite"/>
+  </path>
+
+  <circle cx="602" cy="180" r="5" fill="#10d0af">
+    <animate attributeName="r" values="4;6;4" dur="2s" repeatCount="indefinite"/>
+  </circle>
+</svg>
